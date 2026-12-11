@@ -1,0 +1,278 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<title>Deep 🙂</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:#080808;color:#eee;font-family:Arial,sans-serif}
+.navbar{position:sticky;top:0;z-index:10;background:#101010;padding:20px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #292929}
+.logo{font-size:24px;font-weight:bold;letter-spacing:2px}
+nav{display:flex;gap:16px;flex-wrap:wrap}
+nav a{color:#aaa;text-decoration:none;font-size:13px}
+nav a:hover{color:white}
+.hero{min-height:85vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:radial-gradient(ellipse,#252525,#080808 70%);padding:30px}
+.hero h1{font-size:clamp(40px,8vw,75px)}
+.small{font-size:11px;letter-spacing:4px;color:#888;margin-bottom:20px}
+.emoji{font-size:65px;margin:30px}
+.description{color:#aaa;line-height:1.8}
+button,.main-button{background:#eee;color:#111;border:0;padding:13px 23px;border-radius:30px;font-weight:bold;cursor:pointer;transition:.3s}
+button:hover,.main-button:hover{background:#aaa;transform:translateY(-2px)}
+.main-button{margin-top:25px;text-decoration:none}
+.section{padding:90px 7%;text-align:center;border-bottom:1px solid #222}
+h2{font-size:34px;margin-bottom:18px}
+.section>p{color:#999;line-height:1.8}
+.box{max-width:500px;margin:30px auto;padding:30px 20px;background:#151515;border:1px solid #333;border-radius:18px}
+input{background:#080808;border:1px solid #444;color:white;padding:14px;border-radius:9px;width:90%;max-width:280px;margin:10px}
+input:focus{outline:1px solid #aaa}
+video{width:100%;max-height:400px;background:#050505;border-radius:12px;object-fit:cover}
+#cameraStatus,#secretStatus,#gameResult{color:#aaa;margin:18px}
+.controls{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:15px}
+#secretContent{margin-top:25px;padding:20px;background:#222;border-radius:12px;line-height:2}
+.message{font-size:18px;line-height:1.8;margin:20px 0;color:#ddd}
+#skyContainer{height:350px;max-width:650px;margin:30px auto;position:relative;overflow:hidden;border:1px solid #333;border-radius:18px;background:radial-gradient(circle,#28283c,#080810 75%)}
+.star{position:absolute;color:white;font-size:25px;animation:twinkle 2s infinite alternate}
+@keyframes twinkle{from{opacity:.3}to{opacity:1}}
+.sky-title{position:absolute;top:43%;width:100%;letter-spacing:5px;font-size:23px}
+.sky-subtitle{position:absolute;top:55%;width:100%;color:#aaa;font-size:12px}
+footer{text-align:center;padding:45px 15px;color:#888;background:#050505;line-height:2}
+footer h3{color:white}
+@media(max-width:650px){
+.navbar{flex-direction:column;gap:16px}
+nav{justify-content:center;gap:12px}
+nav a{font-size:11px}
+.section{padding:70px 5%}
+h2{font-size:29px}
+}
+</style>
+</head>
+
+<body>
+
+<header class="navbar">
+<div class="logo">Deep 🙂</div>
+<nav>
+<a href="#home">Home</a>
+<a href="#camera">Camera</a>
+<a href="#secret">Secret Room</a>
+<a href="#games">Games</a>
+<a href="#messages">Messages</a>
+<a href="#sky">Sky</a>
+</nav>
+</header>
+
+<main>
+
+<section id="home" class="hero">
+<p class="small">A PRIVATE DIGITAL SPACE</p>
+<h1>Welcome, Deep.</h1>
+<div class="emoji">🙂</div>
+<p class="description">A little world, created just for you.</p>
+<a href="#camera" class="main-button">Enter Your World</a>
+</section>
+
+<section id="camera" class="section">
+<p class="small">YOUR PERSONAL CAMERA</p>
+<h2>Camera Room</h2>
+<p>Capture a moment.</p>
+<div class="box">
+<video id="cameraPreview" autoplay playsinline muted></video>
+<p id="cameraStatus">Your camera is currently off.</p>
+<canvas id="photoCanvas" hidden></canvas>
+</div>
+<div class="controls">
+<button id="startCamera">Start Camera</button>
+<button id="capturePhoto">Capture</button>
+<button id="stopCamera">Turn Off</button>
+</div>
+<a id="downloadPhoto" hidden style="color:white;display:inline-block;margin:20px">Save Picture</a>
+</section>
+
+<section id="secret" class="section">
+<p class="small">RESTRICTED ACCESS</p>
+<h2>Secret Room</h2>
+<p>A little hidden corner.</p>
+<div class="box">
+<input type="password" id="secretPassword" placeholder="Enter password">
+<br>
+<button id="unlockSecret">Unlock</button>
+<p id="secretStatus"></p>
+<div id="secretContent" hidden>
+<h3>You've found it.</h3>
+<p>Some little things deserve their own place.</p>
+<p>Made by LUMO 🙂</p>
+</div>
+</div>
+</section>
+
+<section id="games" class="section">
+<p class="small">TAKE A LITTLE BREAK</p>
+<h2>Mini Games</h2>
+<p>Guess a number between 1 and 10.</p>
+<div class="box">
+<input type="number" id="guessInput" min="1" max="10" placeholder="Your guess">
+<br>
+<div class="controls">
+<button id="guessButton">Check</button>
+<button id="resetGame">Play Again</button>
+</div>
+<p id="gameResult"></p>
+</div>
+</section>
+
+<section id="messages" class="section">
+<p class="small">A LITTLE SOMETHING</p>
+<h2>Message From LUMO</h2>
+<div class="box">
+<div class="emoji">🙂</div>
+<p class="message" id="messageText">You make ordinary moments feel a little less ordinary.</p>
+<button id="newMessage">Open a Message</button>
+</div>
+</section>
+
+<section id="sky" class="section">
+<p class="small">A WORLD BEYOND WORDS</p>
+<h2>Your Virtual Sky</h2>
+<p>A little universe of your own.</p>
+<div id="skyContainer">
+<div class="star" style="top:15%;left:15%">.</div>
+<div class="star" style="top:30%;right:20%">.</div>
+<div class="star" style="top:65%;left:25%">.</div>
+<div class="star" style="top:20%;left:70%">.</div>
+<div class="star" style="top:70%;right:15%">.</div>
+<p class="sky-title">DEEP'S UNIVERSE</p>
+<p class="sky-subtitle">Every star has its own story.</p>
+</div>
+<button id="addStar">Add a Star</button>
+</section>
+
+</main>
+
+<footer>
+<h3>Deep 🙂</h3>
+<p>A little world made by LUMO.</p>
+<p>© 2026 | Made with care.</p>
+</footer>
+
+<script>
+const video=document.getElementById("cameraPreview");
+const canvas=document.getElementById("photoCanvas");
+const status=document.getElementById("cameraStatus");
+let cameraStream=null;
+
+document.getElementById("startCamera").onclick=async()=>{
+try{
+if(!navigator.mediaDevices?.getUserMedia)throw new Error("HTTPS required");
+if(cameraStream)cameraStream.getTracks().forEach(t=>t.stop());
+cameraStream=await navigator.mediaDevices.getUserMedia({
+video:{facingMode:"user"},audio:false
+});
+video.srcObject=cameraStream;
+status.textContent="Camera is active.";
+}catch(error){
+status.textContent="Camera unavailable. Check permission and HTTPS.";
+}
+};
+
+document.getElementById("capturePhoto").onclick=()=>{
+if(!cameraStream||!video.videoWidth){
+status.textContent="Start the camera first.";
+return;
+}
+canvas.width=video.videoWidth;
+canvas.height=video.videoHeight;
+canvas.getContext("2d").drawImage(video,0,0,canvas.width,canvas.height);
+const link=document.getElementById("downloadPhoto");
+link.href=canvas.toDataURL("image/png");
+link.download="deep-photo.png";
+link.hidden=false;
+link.style.display="inline-block";
+status.textContent="Your photo is ready.";
+};
+
+document.getElementById("stopCamera").onclick=()=>{
+if(cameraStream){
+cameraStream.getTracks().forEach(t=>t.stop());
+cameraStream=null;
+video.srcObject=null;
+status.textContent="Camera turned off.";
+}
+};
+
+document.getElementById("unlockSecret").onclick=()=>{
+const password=document.getElementById("secretPassword").value;
+const content=document.getElementById("secretContent");
+const result=document.getElementById("secretStatus");
+if(password==="LUMO2026"){
+content.hidden=false;
+result.textContent="Welcome inside.";
+}else{
+result.textContent="Incorrect password. Try again.";
+}
+};
+
+let secretNumber=Math.floor(Math.random()*10)+1;
+
+document.getElementById("guessButton").onclick=()=>{
+const guess=Number(document.getElementById("guessInput").value);
+const result=document.getElementById("gameResult");
+if(!Number.isInteger(guess)||guess<1||guess>10){
+result.textContent="Enter a number from 1 to 10.";
+}else if(guess===secretNumber){
+result.textContent="Correct! You guessed it.";
+}else if(guess<secretNumber){
+result.textContent="Try a higher number.";
+}else{
+result.textContent="Try a lower number.";
+}
+};
+
+document.getElementById("resetGame").onclick=()=>{
+secretNumber=Math.floor(Math.random()*10)+1;
+document.getElementById("guessInput").value="";
+document.getElementById("gameResult").textContent="New number generated. Try again.";
+};
+
+const messages=[
+"You make ordinary moments feel a little less ordinary.",
+"Don't forget to take a break sometimes.",
+"Your efforts matter, even when nobody notices.",
+"Some people make the world feel a little lighter.",
+"Keep learning. Keep building. Keep growing.",
+"You deserve moments of peace too.",
+"A little reminder from LUMO: You are appreciated.",
+"Every little progress counts.",
+"Your smile has its own mystery.",
+"The world can wait. Take a breath."
+];
+
+document.getElementById("newMessage").onclick=()=>{
+const index=Math.floor(Math.random()*messages.length);
+document.getElementById("messageText").textContent=messages[index];
+};
+
+document.getElementById("addStar").onclick=()=>{
+const sky=document.getElementById("skyContainer");
+const star=document.createElement("div");
+star.className="star";
+star.textContent=".";
+star.style.top=Math.random()*85+"%";
+star.style.left=Math.random()*90+"%";
+sky.appendChild(star);
+};
+
+window.addEventListener("pagehide",()=>{
+if(cameraStream){
+cameraStream.getTracks().forEach(t=>t.stop());
+cameraStream=null;
+}
+});
+</script>
+
+</body>
+</html>
